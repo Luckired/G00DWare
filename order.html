@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order - G00DWare</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            background-color: #8fff89;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav a {
+            text-decoration: none;
+            color: #2986ff;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #e74c3c;
+        }
+        .logo {
+            margin-right: auto;
+        }
+        .order-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .order-form form {
+            border: 1px solid #e74c3c;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #333;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .order-form form input,
+        .order-form form select {
+            width: calc(100% - 20px); 
+            padding: 10px;
+            margin: 10px auto;
+            border: 1px solid #e74c3c;
+            border-radius: 5px;
+            display: block;
+        }
+        .order-form form input[type="submit"] {
+            background-color: #e74c3c;
+            color: #ffffff;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .order-form form input[type="submit"]:hover {
+            background-color: #c0392b;
+        }
+        .reminder {
+            margin-top: 10px;
+            color: #555;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        .footer {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .footer a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        function checkLogin() {
+            var loggedIn = true; // Change this to false to simulate not being logged in
+            if (!loggedIn) {
+                window.location.href = 'login.html';
+            }
+        }
+
+        function loadCartItems() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let cartItemsContainer = document.getElementById('cart-items');
+            let total = 0;
+
+            cart.forEach(item => {
+                let itemElement = document.createElement('p');
+                itemElement.innerText = `${item.quantity} x ${item.product} - $${(item.price * item.quantity).toFixed(2)}`;
+                cartItemsContainer.appendChild(itemElement);
+                total += item.price * item.quantity;
+            });
+
+            document.getElementById('total').innerText = `Total: $${total.toFixed(2)}`;
+        }
+
+        function prepareOrderDetails() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let orderDetails = cart.map(item => `${item.quantity} x ${item.product}`).join(', ');
+            document.getElementById('order-details').value = orderDetails;
+        }
+
+        window.onload = () => {
+            checkLogin();
+            loadCartItems();
+            prepareOrderDetails();
+        };
+
+        function togglePaymentFields() {
+            const paymentMethod = document.getElementById("payment-method").value;
+            document.getElementById("credit-card-info").classList.add("hidden");
+            document.getElementById("paypal-info").classList.add("hidden");
+            document.getElementById("gift-card-info").classList.add("hidden");
+
+            if (paymentMethod === "Credit Card") {
+                document.getElementById("credit-card-info").classList.remove("hidden");
+            } else if (paymentMethod === "PayPal") {
+                document.getElementById("paypal-info").classList.remove("hidden");
+            } else if (paymentMethod === "Gift Card") {
+                document.getElementById("gift-card-info").classList.remove("hidden");
+            }
+        }
+
+        function validateForm() {
+            const paymentMethod = document.getElementById("payment-method").value;
+            let isValid = true;
+
+            if (paymentMethod === "Credit Card") {
+                const creditCard = document.getElementById("credit-card").value;
+                const expirationDate = document.getElementById("expiration-date").value;
+                const cvv = document.getElementById("cvv").value;
+                isValid = validateCreditCard(creditCard, expirationDate, cvv);
+            } else if (paymentMethod === "PayPal") {
+                const paypalEmail = document.getElementById("paypal-email").value;
+                isValid = validateEmail(paypalEmail);
+            } else if (paymentMethod === "Gift Card") {
+                const giftCardNumber = document.getElementById("gift-card-number").value;
+                isValid = validateGiftCard(giftCardNumber);
+            }
+
+            return true;
+        }
+
+        function validateCreditCard(cardNumber, expirationDate, cvv) {
+            const cardRegex = /^[0-9]{16}$/;
+            const dateRegex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            const cvvRegex = /^[0-9]{3,4}$/;
+
+            if (!cardRegex.test(cardNumber)) {
+                alert("Invalid credit card number");
+                return false;
+            }
+            if (!dateRegex.test(expirationDate)) {
+                alert("Invalid expiration date. Format: MM/YY");
+                return false;
+            }
+            if (!cvvRegex.test(cvv)) {
+                alert("Invalid CVV");
+                return false;
+            }
+            return true;
+        }
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert("Invalid PayPal email");
+                return false;
+            }
+            return true;
+        }
+
+        function validateGiftCard(cardNumber) {
+            const giftCardRegex = /^[0-9]{12,19}$/;
+            if (!giftCardRegex.test(cardNumber)) {
+                alert("Invalid gift card number");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <div class="nav">
+        <img src="images/logo.png" alt="Logo" class="logo" width="90" height="50">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Log In</a>
+        <a href="cart.html">Cart</a>
+    </div>
+    <div class="order-form">
+        <h2>Order Form</h2>
+        <div id="cart-items"></div>
+        <p id="total">Total: $0.00</p>
+        <form action="submit_order.php" method="post" onsubmit="return validateForm()">
+            <input type="hidden" id="order-details" name="order-details">
+            <label for="payment-method">Select Payment Method:</label>
+            <select id="payment-method" name="payment-method" onchange="togglePaymentFields()" required>
+                <option value="Credit Card">Credit Card</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Gift Card">Gift Card</option>
+            </select>
+
+            <div id="credit-card-info" class="hidden">
+                <label for="credit-card">Credit Card Number:</label>
+                <input type="text" id="credit-card" name="credit-card" required>
+
+                <label for="expiration-date">Expiration Date:</label>
+                <input type="text" id="expiration-date" name="expiration-date" placeholder="MM/YY" required>
+
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" name="cvv" required>
+            </div>
+
+            <div id="paypal-info" class="hidden">
+                <label for="paypal-email">PayPal Email:</label>
+                <input type="email" id="paypal-email" name="paypal-email" required>
+            </div>
+
+            <div id="gift-card-info" class="hidden">
+                <label for="gift-card-number">Gift Card Number:</label>
+                <input type="text" id="gift-card-number" name="gift-card-number" required>
+            </div>
+
+            <p class="reminder">We, at Horizon Cider, do not save credit card information. Only your email for your account.</p>
+
+            <label for="street-address">Street Address:</label>
+            <input type="text" id="street-address" name="street-address" required>
+
+            <label for="city">City:</label>
+            <input type="text" id="city" name="city" required>
+
+            <label for="state">State:</label>
+            <input type="text" id="state" name="state" required>
+
+            <label for="zip">ZIP Code:</label>
+            <input type="text" id="zip" name="zip" required>
+
+            <input type="submit" value="Submit Order">
+        </form>
+    </div>
+    <div class="footer">
+        <p>&copy; 2025 Horizon Cider. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+    </div>
+</body>
+</html>

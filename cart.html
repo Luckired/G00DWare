@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Horizon Cider</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+         .nav {
+            display: flex;
+            align-items: center;
+            background-color: #8fff89;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav a {
+            text-decoration: none;
+            color: #2986ff;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #e74c3c;
+        }
+        .logo {
+            margin-right: auto;
+        }
+        .cart {
+            flex: 1;
+            padding: 20px;
+            background-color: #ffffff;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .cart table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        .cart th, .cart td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        .cart th {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+        }
+        .cart td {
+            background-color: #ffffff;
+        }
+        .cart button {
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .cart button:hover {
+            background-color: #c0392b;
+        }
+        .footer {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .footer a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <script>
+        function loadCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let cartTable = document.getElementById('cart-table');
+            let total = 0;
+
+            cart.forEach(item => {
+                let row = cartTable.insertRow();
+                let cell1 = row.insertCell(0);
+                let cell2 = row.insertCell(1);
+                let cell3 = row.insertCell(2);
+                let cell4 = row.insertCell(3);
+
+                cell1.innerHTML = item.product;
+                cell2.innerHTML = item.quantity;
+                cell3.innerHTML = `$${(item.price * item.quantity).toFixed(2)}`;
+                total += item.price * item.quantity;
+
+                let removeBtn = document.createElement('button');
+                removeBtn.innerHTML = 'Remove';
+                removeBtn.onclick = () => removeFromCart(item.product);
+                cell4.appendChild(removeBtn);
+            });
+
+            document.getElementById('total').innerText = `Total: $${total.toFixed(2)}`;
+        }
+
+        function removeFromCart(product) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.product !== product);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            location.reload();
+        }
+
+        function proceedToCheckout() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+            window.location.href = 'order.html';
+        }
+
+        window.onload = loadCart;
+    </script>
+</head>
+<body>
+    <div class="nav">
+        <img src="https://www.dropbox.com/scl/fi/hmkqfehj5nbespzetiemc/logo.png?rlkey=9xwhb0dhykln465zsx0k14xa7&st=fr7blide&raw=1" alt="Logo" class="logo" width="90" height="50">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Log In</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <div class="cart">
+        <h2>Your Cart</h2>
+        <table id="cart-table">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+        </table>
+        <p id="total">Total: $0.00</p>
+        <button onclick="proceedToCheckout()">Proceed to Checkout</button>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Horizon Cider. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In - Horizon Cider</title>
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .nav {
+            display: flex;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            margin: 0 15px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        .nav a:hover {
+            color: #e74c3c;
+        }
+        .logo {
+            margin-right: auto;
+        }
+        .container {
+            max-width: 400px;
+            margin: 30px auto;
+            padding: 20px;
+            border: 1px solid #e74c3c;
+            border-radius: 10px;
+            background-color: #ffffff;
+            color: #333;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #e74c3c;
+        }
+        label {
+            display: block;
+            margin: 15px 0 5px;
+        }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: calc(100% - 20px); /* Adjust width to center */
+            padding: 10px;
+            border: 1px solid #e74c3c;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            display: block;
+            margin: 0 auto; /* Center input boxes */
+        }
+        input[type="submit"] {
+            background-color: #e74c3c;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: block;
+            margin: 20px auto 0; 
+        }
+        input[type="submit"]:hover {
+            background-color: #c0392b;
+        }
+        .footer {
+            background-color: #ffffff;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+            margin-top: auto;
+        }
+        .footer a {
+            color: #e74c3c;
+            text-decoration: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="nav">
+        <img src="https://www.dropbox.com/scl/fi/hmkqfehj5nbespzetiemc/logo.png?rlkey=9xwhb0dhykln465zsx0k14xa7&st=fr7blide&raw=1" alt="Logo" class="logo" width="90" height="50">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="register.html">Register</a>
+        <a href="login.html">Log In</a>
+    </div>
+
+    <div class="container">
+        <h1>Log In</h1>
+        <form action="submit_login.php" method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required>
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+            
+            <input type="submit" value="Log In">
+        </form>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Horizon Cider. All Rights Reserved. | <a href="contact.html">Contact Us</a></p>
+    </div>
+</body>
+</html>
